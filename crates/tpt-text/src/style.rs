@@ -6,7 +6,7 @@ use core::ops::Range;
 
 use crate::fx::Fx;
 
-/// An abstract colour reference. `tpt-color` resolves it during rendering;
+/// An abstract colour reference. `tpt-colour` resolves it during rendering;
 /// this crate never interprets it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
