@@ -19,7 +19,8 @@ Notes:
 - The MSRV of 1.75 is verified locally with `cargo +1.75.0 build` and
   `cargo +1.75.0 test` for `tpt-text` and `tpt-text-linebreak`. The CI MSRV job
   has not run yet.
-- The Unicode crates may lag the Unicode 18.0.0 test data. Conformance tests
-  will show any gaps.
+- The Unicode crates lag the 18.0.0 test data: `unicode-bidi` 0.3.18 embeds Unicode 16.0.0,
+  `unicode-script` 0.5.8 embeds 17.0.0. The conformance tests pass with no known failures.
+  See [unicode-data.md](unicode-data.md).
 - Determinism is achieved by integer-only layout math (`Fx`). The only float
   use is `Fx::from_f32` and `Fx::to_f32` at API boundaries.

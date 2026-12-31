@@ -4,6 +4,24 @@
 the `unicode-linebreak` crate, which has been unreleased since 2023 and only
 covers Unicode 15.0.0.
 
+## Versions in use
+
+| Component | Unicode version | Where it comes from |
+| --- | --- | --- |
+| `tpt-text-linebreak` (UAX #14) | 18.0.0 | Generated tables; `UNICODE_VERSION` |
+| `unicode-bidi` 0.3.18 (UAX #9 data) | 16.0.0 | Crate constant `UNICODE_VERSION` |
+| `unicode-script` 0.5.8 | 17.0.0 | Crate constant `UNICODE_VERSION` |
+| Conformance inputs (`testdata/unicode`) | 18.0.0 | Official UCD files |
+
+The bidi and script crates lag the 18.0.0 data. The UAX #9 conformance tests still pass
+against 18.0.0 test data, so the lag has no effect on the tested cases. Newer releases of those
+crates would close the gap.
+
+Known failures: none. Conformance results at the time of writing: UAX #14 0 of 19,346
+cases fail; UAX #9 levels 0 of 91,707; UAX #9 reorder 0 of 91,707. The files in
+`testdata/unicode/known-failures/` are empty and record that. The conformance test compares
+against them, so a new failure fails the test until it is recorded or fixed.
+
 ## Layout
 
 - `crates/tpt-text-linebreak-gen/`: generator. Reads `LineBreak.txt`, `UnicodeData.txt`,
